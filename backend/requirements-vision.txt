@@ -1,0 +1,5 @@
+# Optional heavy CV dependencies for Docker / GPU environments with full ONNX human segmentation.
+# Slim Cloud Run runtimes automatically fall back to the pure-Pillow edge-aware pipeline in drone_vision.py.
+rembg[cpu]>=2.0.59
+opencv-python-headless>=4.10.0.84
+numpy>=1.26.4

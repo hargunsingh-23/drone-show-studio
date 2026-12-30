@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0d0e;
+    color: #f5f7f8;
+  }
+
+  body {
+    background-color: #0b0d0e;
+    color: #f5f7f8;
+    background-image:
+      linear-gradient(rgba(210, 255, 0, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(210, 255, 0, 0.025) 1px, transparent 1px),
+      radial-gradient(rgba(245, 247, 248, 0.03) 0.6px, transparent 0.6px);
+    background-size: 72px 72px, 72px 72px, 4px 4px;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #d2ff00;
+    color: #0b0d0e;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d2ff00;
+    outline-offset: 2px;
+  }
+
+  /* Custom cursor: hide native OS cursor only on fine-pointer desktops when motion is allowed */
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor [role="button"],
+    html.has-custom-cursor [data-cursor] {
+      cursor: none !important;
+    }
+
+    html.has-custom-cursor input[type="text"],
+    html.has-custom-cursor input[type="search"],
+    html.has-custom-cursor textarea {
+      cursor: text !important;
+    }
+  }
+}
+
+/* Custom range slider styled for Acid Volt accent */
+input[type="range"].volt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #23282b;
+  outline: none;
+}
+
+input[type="range"].volt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d2ff00;
+  border: 2px solid #0b0d0e;
+  box-shadow: 0 0 0 1px #d2ff00;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].volt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type="range"].volt-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #d2ff00;
+  border: 2px solid #0b0d0e;
+  box-shadow: 0 0 0 1px #d2ff00;
+}
